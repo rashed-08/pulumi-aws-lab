@@ -1,0 +1,11 @@
+name: pulumi-aws-exam
+description: Poridhi pulumi aws exam
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: aws-python
