@@ -1,2 +1,6 @@
 config:
   aws:region: ap-southeast-1
+  bastion:allowed_ip: your_public_ip/32
+  bastion:ssh_public_key:
+    secure: AAABACWAsfud/lrTLYk3/job3eUZWk4K00PVa.....
+
