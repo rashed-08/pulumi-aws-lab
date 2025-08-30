@@ -9,12 +9,20 @@ ssh_public_key = config.require("bastion_ssh_public_key")
 
 app_sg = aws.ec2.SecurityGroup("app-sg",
     vpc_id=vpc.id,
-    ingress=[aws.ec2.SecurityGroupIngressArgs(
-        protocol="tcp",
-        from_port=22,
-        to_port=22,
-        security_groups=[bastion_sg.id]
-    )],
+    ingress=[
+        aws.ec2.SecurityGroupIngressArgs(
+            protocol="tcp",
+            from_port=22,
+            to_port=22,
+            security_groups=[bastion_sg.id]
+        ),
+        aws.ec2.SecurityGroupIngressArgs(
+            protocol="tcp",
+            from_port=3306,
+            to_port=3306,
+            security_groups=[bastion_sg.id]
+        )
+    ],
     egress=[aws.ec2.SecurityGroupEgressArgs(
         protocol="-1",
         from_port=0,
