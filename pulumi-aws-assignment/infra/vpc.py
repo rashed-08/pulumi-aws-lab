@@ -23,6 +23,6 @@ private_subnet = aws.ec2.Subnet("private-subnet",
     cidr_block="10.0.2.0/24",
     availability_zone="ap-southeast-1a",
     tags={
-        "Name": "public-subnet",
+        "Name": "private-subnet",
     }
 )

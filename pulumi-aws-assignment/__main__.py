@@ -5,6 +5,7 @@ from infra.internet_gateway import igw
 from infra.nat_gateway import nat_gateway
 from infra.route_tables import public_rt, private_rt
 from infra.bastion import bastion
+from infra.app import app
 
 # Export output
 # Task-1: Prepare AWS resources
@@ -18,3 +19,4 @@ pulumi.export("private_rt_id", private_rt.id)
 
 # Task-2: Bastion Host on Public Subnet
 pulumi.export("bastion_public_ip", bastion.public_ip)
+pulumi.export("app_private_ip", app.private_ip)
